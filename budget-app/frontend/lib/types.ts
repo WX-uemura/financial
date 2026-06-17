@@ -22,6 +22,8 @@ export interface Category {
   parent_id: number | null;
   color: string | null;
   is_income: boolean;
+  // 振替・投資など家計の収支に算入しないカテゴリ
+  is_transfer: boolean;
 }
 
 export interface Transaction {

@@ -66,6 +66,9 @@ export default function DashboardPage() {
         <div className="card">
           <h2>月次収支(直近6か月)</h2>
           {cf ? <CashflowBarChart months={cf.months} /> : <div className="empty">読込中…</div>}
+          <p className="muted" style={{ fontSize: 11, marginTop: 8 }}>
+            ※「投資・振替」「内部振替」(NISA積立・口座間移動など)は二重計上を避けるため収支から除外しています。
+          </p>
         </div>
         <div className="card">
           <h2>今月のカテゴリ別支出</h2>

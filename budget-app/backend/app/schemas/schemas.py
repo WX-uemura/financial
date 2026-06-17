@@ -43,6 +43,7 @@ class CategoryCreate(BaseModel):
     parent_id: int | None = None
     color: str | None = None
     is_income: bool = False
+    is_transfer: bool = False
 
 
 class CategoryOut(BaseModel):
@@ -53,6 +54,7 @@ class CategoryOut(BaseModel):
     parent_id: int | None
     color: str | None
     is_income: bool
+    is_transfer: bool
 
 
 # ---- Transaction ----

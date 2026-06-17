@@ -47,7 +47,12 @@ def cashflow(db: Session, months: int = 6) -> DashboardCashflow:
     income: dict[str, Decimal] = defaultdict(lambda: Decimal(0))
     expense: dict[str, Decimal] = defaultdict(lambda: Decimal(0))
 
-    # クレカ口座の支出は二重計上を避けるため収支には含める(実支出として扱う)。
+    # 振替・投資カテゴリ(口座間移動など)は家計の収支に算入しない。
+    # 例: 証券への積立入金やスイープ、クレカからの投信積立は二重計上になるため除外。
+    transfer_cat_ids = {
+        c.id for c in db.query(Category).filter(Category.is_transfer.is_(True)).all()
+    }
+
     txns = (
         db.query(Transaction)
         .filter(func.strftime("%Y-%m", Transaction.date) >= earliest)
@@ -56,6 +61,8 @@ def cashflow(db: Session, months: int = 6) -> DashboardCashflow:
     for t in txns:
         mk = _month_key(t.date)
         if mk not in month_keys:
+            continue
+        if t.category_id in transfer_cat_ids:
             continue
         amt = Decimal(t.amount)
         if amt >= 0:
@@ -79,6 +86,8 @@ def cashflow(db: Session, months: int = 6) -> DashboardCashflow:
     for t in txns:
         if _month_key(t.date) != current:
             continue
+        if t.category_id in transfer_cat_ids:
+            continue  # 振替・投資は支出内訳に含めない
         amt = Decimal(t.amount)
         if amt < 0:  # 支出のみ
             cat_totals[t.category_id] += -amt

@@ -81,6 +81,8 @@ class Category(Base):
     color: Mapped[str | None] = mapped_column(String(16), nullable=True)
     # 収入カテゴリか(給与、利子など)。False は支出。
     is_income: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    # 振替・投資など家計の収支に算入しないカテゴリか(口座間移動の二重計上を防ぐ)。
+    is_transfer: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
 
     transactions: Mapped[list["Transaction"]] = relationship(back_populates="category")
 
