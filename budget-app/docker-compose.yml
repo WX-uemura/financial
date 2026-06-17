@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      # PDF 抽出に必須。未設定だとインポート時にエラーになる。
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      BUDGET_EXTRACTOR_MODEL: ${BUDGET_EXTRACTOR_MODEL:-claude-opus-4-8}
+      # 設定すると BasicAuth を要求(ローカル単独利用なら未設定でよい)。
+      APP_PASSWORD: ${APP_PASSWORD:-}
+      BUDGET_DATA_DIR: /data
+    volumes:
+      # DB と取り込んだ PDF を永続化。ホストの ./data に保存される。
+      - ./data:/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    environment:
+      # サーバ側 rewrites でバックエンドへプロキシ(コンテナ間通信)。
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
