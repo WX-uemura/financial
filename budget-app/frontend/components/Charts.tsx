@@ -2,11 +2,10 @@
 
 import {
   Area,
-  AreaChart,
   Bar,
-  BarChart,
   CartesianGrid,
   Cell,
+  ComposedChart,
   Legend,
   Line,
   Pie,
@@ -31,7 +30,7 @@ export function CashflowBarChart({ months }: { months: CashflowMonth[] }) {
   }));
   return (
     <ResponsiveContainer width="100%" height={280}>
-      <BarChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
+      <ComposedChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#eee" />
         <XAxis dataKey="month" fontSize={12} />
         <YAxis tickFormatter={compact} fontSize={12} width={48} />
@@ -39,8 +38,8 @@ export function CashflowBarChart({ months }: { months: CashflowMonth[] }) {
         <Legend />
         <Bar dataKey="収入" fill="#16a34a" radius={[4, 4, 0, 0]} />
         <Bar dataKey="支出" fill="#dc2626" radius={[4, 4, 0, 0]} />
-        <Line dataKey="差額" stroke="#2563eb" />
-      </BarChart>
+        <Line dataKey="差額" stroke="#2563eb" strokeWidth={2} dot={{ r: 3 }} />
+      </ComposedChart>
     </ResponsiveContainer>
   );
 }
@@ -88,7 +87,7 @@ export function NetWorthChart({ points }: { points: NetWorthPoint[] }) {
   }));
   return (
     <ResponsiveContainer width="100%" height={300}>
-      <AreaChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
+      <ComposedChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#eee" />
         <XAxis dataKey="month" fontSize={12} />
         <YAxis tickFormatter={compact} fontSize={12} width={48} />
@@ -108,8 +107,16 @@ export function NetWorthChart({ points }: { points: NetWorthPoint[] }) {
           stroke="#6d28d9"
           fill="#c4b5fd"
         />
-        <Line type="monotone" dataKey="純資産" stroke="#111827" strokeWidth={2} dot={false} />
-      </AreaChart>
+        <Line
+          type="monotone"
+          dataKey="クレカ未払"
+          stroke="#f59e0b"
+          strokeWidth={1.5}
+          strokeDasharray="4 2"
+          dot={false}
+        />
+        <Line type="monotone" dataKey="純資産" stroke="#111827" strokeWidth={2.5} dot={false} />
+      </ComposedChart>
     </ResponsiveContainer>
   );
 }
